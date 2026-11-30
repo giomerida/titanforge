@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { WhyTitanForge } from './WhyTitanForge';
+import { ReadyToStartCTA } from './ReadyToStartCTA';
 
 interface EntrenamientosSectionProps {
   onOpenCalculator: () => void;
@@ -486,6 +487,9 @@ export const EntrenamientosSection: React.FC<EntrenamientosSectionProps> = ({
 
       {/* Sección: ¿Por qué elegir a Titan Forge? */}
       <WhyTitanForge />
+
+      {/* Banner Final CTA: "¿LISTO PARA EMPEZAR?" */}
+      <ReadyToStartCTA onOpenCalculator={onOpenCalculator} />
     </div>
   );
 };

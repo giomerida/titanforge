@@ -1,5 +1,6 @@
 import React from 'react';
 import { WhyTitanForge } from './WhyTitanForge';
+import { ReadyToStartCTA } from './ReadyToStartCTA';
 
 interface SobreTitanForgeSectionProps {
   onOpenCalculator: () => void;
@@ -231,6 +232,9 @@ export const SobreTitanForgeSection: React.FC<SobreTitanForgeSectionProps> = ({
 
       {/* Sección: ¿Por qué elegir a Titan Forge? */}
       <WhyTitanForge />
+
+      {/* Banner Final CTA: "¿LISTO PARA EMPEZAR?" */}
+      <ReadyToStartCTA onOpenCalculator={onOpenCalculator} />
     </div>
   );
 };

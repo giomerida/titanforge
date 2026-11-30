@@ -359,7 +359,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   {/* Mode selector: Solo presencial con el mismo estilo del paso 2 */}
                   <div className="flex items-center gap-2 bg-zinc-950 px-3 py-1.5 rounded-lg border border-[#E50914]/30 text-xs text-[#E50914] font-bold">
                     <span className="w-2 h-2 rounded-full bg-[#E50914] animate-pulse" />
-                    <span>Presencial</span>
+                    <span>Presencial · Tampa, Florida</span>
                   </div>
                 </div>
 
