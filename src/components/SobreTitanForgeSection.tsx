@@ -1,5 +1,4 @@
 import React from 'react';
-import { Hero } from './Hero';
 import { WhyTitanForge } from './WhyTitanForge';
 
 interface SobreTitanForgeSectionProps {
@@ -72,15 +71,24 @@ const BoldArrowUpRight: React.FC<{ className?: string }> = ({ className = 'w-6 h
 
 export const SobreTitanForgeSection: React.FC<SobreTitanForgeSectionProps> = ({
   onOpenCalculator,
-  onScrollToBooking,
 }) => {
   return (
     <div id="sobre-titanforge" className="w-full bg-[#111111]">
-      {/* Header actual (Hero) */}
-      <Hero
-        onOpenCalculator={onOpenCalculator}
-        onScrollToBooking={onScrollToBooking}
-      />
+      {/* Hero exclusivo de Sobre Titan Forge */}
+      <section className="relative w-full bg-[#111111] overflow-hidden pt-10 pb-32 sm:pt-16 sm:pb-44 lg:pb-48">
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <img
+            src="/img/sobre_titan.png"
+            alt="Sobre Titan Forge"
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+
+        {/* Espaciador equivalente al contenido anterior para conservar exactamente el mismo tamaño del fondo */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+          <div className="h-[309px] sm:h-[373px] lg:h-[398px]" aria-hidden="true" />
+        </div>
+      </section>
 
       {/* Sección separada: Barra negra con CTA y pilares clave */}
       <section className="w-full bg-black text-white py-10 sm:py-12 lg:py-14 border-y border-zinc-900">
