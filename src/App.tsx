@@ -13,6 +13,7 @@ import { EnrollmentSection, EnrollmentPlanInfo } from './components/EnrollmentSe
 import { AthletePortal } from './components/AthletePortal';
 import { AdminPortal } from './components/AdminPortal';
 import { SobreTitanForgeSection } from './components/SobreTitanForgeSection';
+import { EntrenamientosSection } from './components/EntrenamientosSection';
 import { SERVICES_DATA, ServiceItem } from './data/landingData';
 import { initAuth, googleSignIn, logout } from './lib/firebase';
 import { BookingDetails } from './lib/googleWorkspace';
@@ -36,13 +37,18 @@ export default function App() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [selectedService, setSelectedService] = useState<ServiceItem>(SERVICES_DATA[1]); // Default to Intermedio
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
-  const [currentView, setCurrentView] = useState<'landing' | 'inscripcion' | 'atleta' | 'admin' | 'sobre-titanforge'>(() => {
+  const [currentView, setCurrentView] = useState<
+    'landing' | 'inscripcion' | 'atleta' | 'admin' | 'sobre-titanforge' | 'entrenamientos'
+  >(() => {
     if (typeof window === 'undefined') return 'landing';
     if (window.location.hash === '#admin') return 'admin';
     if (window.location.hash === '#atleta') return 'atleta';
     if (window.location.hash === '#inscripcion') return 'inscripcion';
     if (window.location.hash === '#sobre-titanforge' || window.location.hash === '#sobre-titan-forge') {
       return 'sobre-titanforge';
+    }
+    if (window.location.hash === '#entrenamientos' || window.location.hash === '#entrenamiento') {
+      return 'entrenamientos';
     }
     return 'landing';
   });
@@ -95,6 +101,11 @@ export default function App() {
         window.location.hash === '#sobre-titan-forge'
       ) {
         setCurrentView('sobre-titanforge');
+      } else if (
+        window.location.hash === '#entrenamientos' ||
+        window.location.hash === '#entrenamiento'
+      ) {
+        setCurrentView('entrenamientos');
       } else if (window.location.hash === '' || window.location.hash === '#' || window.location.hash === '#inicio') {
         setCurrentView('landing');
       }
@@ -132,6 +143,12 @@ export default function App() {
   const handleNavigateToSobreTitanForge = () => {
     setCurrentView('sobre-titanforge');
     window.location.hash = 'sobre-titanforge';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateToEntrenamientos = () => {
+    setCurrentView('entrenamientos');
+    window.location.hash = 'entrenamientos';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -310,6 +327,7 @@ export default function App() {
         onNavigateToAthletePortal={handleNavigateToAthletePortal}
         onNavigateToAdminPortal={handleNavigateToAdminPortal}
         onNavigateToSobreTitanForge={handleNavigateToSobreTitanForge}
+        onNavigateToEntrenamientos={handleNavigateToEntrenamientos}
         onNavigateHome={handleNavigateHome}
         currentView={currentView}
         trainerEmail={trainerEmail}
@@ -362,6 +380,16 @@ export default function App() {
         ) : currentView === 'sobre-titanforge' ? (
           /* SECCIÓN INDEPENDIENTE: SOBRE TITANFORGE */
           <SobreTitanForgeSection
+            onOpenCalculator={scrollToCalculator}
+            onScrollToBooking={() => {
+              setCurrentView('landing');
+              window.location.hash = 'reservas';
+              setTimeout(() => scrollToBooking(), 120);
+            }}
+          />
+        ) : currentView === 'entrenamientos' ? (
+          /* SECCIÓN INDEPENDIENTE: ENTRENAMIENTOS */
+          <EntrenamientosSection
             onOpenCalculator={scrollToCalculator}
             onScrollToBooking={() => {
               setCurrentView('landing');

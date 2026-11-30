@@ -29,8 +29,9 @@ interface NavbarProps {
   onNavigateToAthletePortal?: () => void;
   onNavigateToAdminPortal?: () => void;
   onNavigateToSobreTitanForge?: () => void;
+  onNavigateToEntrenamientos?: () => void;
   onNavigateHome?: () => void;
-  currentView?: 'landing' | 'inscripcion' | 'atleta' | 'admin' | 'sobre-titanforge';
+  currentView?: 'landing' | 'inscripcion' | 'atleta' | 'admin' | 'sobre-titanforge' | 'entrenamientos';
   trainerEmail?: string;
 }
 
@@ -45,6 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigateToAthletePortal,
   onNavigateToAdminPortal,
   onNavigateToSobreTitanForge,
+  onNavigateToEntrenamientos,
   onNavigateHome,
   currentView = 'landing',
   trainerEmail,
@@ -211,19 +213,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              if (currentView !== 'landing') {
-                onNavigateHome?.();
-                setTimeout(() => {
-                  document.getElementById('entrenamiento')?.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-              } else {
-                document.getElementById('entrenamiento')?.scrollIntoView({ behavior: 'smooth' });
-              }
-            }}
-            className="hover:text-[#E50914] text-zinc-700 transition-colors cursor-pointer font-semibold"
+            onClick={() => onNavigateToEntrenamientos?.()}
+            className={`${
+              currentView === 'entrenamientos'
+                ? 'text-[#E50914] border-b-2 border-[#E50914] pb-0.5 font-bold'
+                : 'hover:text-[#E50914] text-zinc-700'
+            } transition-colors cursor-pointer font-semibold`}
           >
-            Entrenamiento
+            Entrenamientos
           </button>
 
           {/* Calculadora triggers scroll to calculator */}
@@ -660,18 +657,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
-                  if (currentView !== 'landing') {
-                    onNavigateHome?.();
-                    setTimeout(() => {
-                      document.getElementById('entrenamiento')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  } else {
-                    document.getElementById('entrenamiento')?.scrollIntoView({ behavior: 'smooth' });
-                  }
+                  onNavigateToEntrenamientos?.();
                 }}
-                className="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-zinc-100 text-zinc-800 transition-colors cursor-pointer flex items-center justify-between"
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer flex items-center justify-between ${
+                  currentView === 'entrenamientos'
+                    ? 'bg-red-50 text-[#E50914] font-bold'
+                    : 'hover:bg-zinc-100 text-zinc-800'
+                }`}
               >
-                <span>Entrenamiento</span>
+                <span>Entrenamientos</span>
                 <ChevronRight className="w-4 h-4 opacity-50" />
               </button>
 
